@@ -1,90 +1,65 @@
 # GMEA Website
 
-A responsive company and services website for GMEA Electronics & CCTV, GMEA Sunpower Solutions, and GMEA Rental.
-
-## Features
-
-- Responsive layouts for mobile, tablet, desktop, and wide screens
-- Service-specific product catalogs and category filters
-- Product detail modals with phone and email contact links
-- Solar project gallery
-- Separate Solar and Electronics certificate galleries
-- Reduced-motion accessibility support
+A statically generated Next.js website for GMEA Electronics & CCTV, GMEA Sunpower Solutions, and GMEA Rentals.
 
 ## Technology
 
+- Next.js 16 App Router
 - React 19
-- React Router
-- Vite
-- Tailwind CSS
-- Framer Motion
+- Tailwind CSS 4
 - Phosphor Icons
 
-## Getting started
+Every public service route is generated as complete HTML at build time. Interactive filters and product dialogs hydrate on the client.
 
-Install dependencies:
+## Local development
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Create a production build:
+Open `http://localhost:3000`.
+
+## Production
+
+Set the public production URL before building so canonical URLs, structured data, the sitemap, and Open Graph URLs use the real domain:
 
 ```bash
-npm run build
+NEXT_PUBLIC_SITE_URL=https://www.your-gmea-domain.com
 ```
 
-Preview the production build:
+On Windows PowerShell:
 
-```bash
-npm run preview
+```powershell
+$env:NEXT_PUBLIC_SITE_URL="https://www.your-gmea-domain.com"
+npm.cmd run build
+npm.cmd start
 ```
+
+The hosting platform must support Next.js. Vercel configures its production URL automatically; other platforms should set `NEXT_PUBLIC_SITE_URL`.
 
 ## Routes
 
 | Route | Page |
 | --- | --- |
-| `/` | Intro splash |
-| `/services` | Company selection |
+| `/` | GMEA service selection |
 | `/electronics` | Electronics and CCTV services |
 | `/solar` | Solar products and projects |
-| `/rental` | Equipment rental |
+| `/rental` | Backhoe and dump truck rentals |
+| `/services` | Permanent redirect to `/` |
+| `/cctv` | Permanent redirect to `/electronics` |
+| `/sitemap.xml` | Generated XML sitemap |
+| `/robots.txt` | Generated crawler rules |
 
-The legacy `/cctv` route redirects to `/electronics`.
+## SEO
 
-## Project structure
+- Static HTML for every public page
+- Route-specific titles, descriptions, keywords, canonicals, and social metadata
+- Organization, collection-page, service, and item-list JSON-LD
+- Generated sitemap, robots file, manifest, and real 404 page
+- Responsive AVIF/WebP image optimization through `next/image`
+- Semantic headings and crawlable links
 
-```text
-src/
-  components/       Reusable catalog, navigation, modal, and gallery components
-  data/             Company, product, project, and certificate data
-  pages/            Route-level pages
-  App.jsx           Application routes and transitions
-  styles.css        Global styles, themes, and responsive foundations
-public/
-  assets/           Logos, backgrounds, and product images
-  certificates/     Solar and Electronics certificates
-  projects/         Project photos
-  solar-package/    Solar package images
-```
+## Content
 
-## Managing content
-
-Company details, filters, products, projects, and certificate paths are defined in `src/data/companies.js`. Add new images under `public/` and reference them with root-relative paths such as `/assets/example.png`.
-
-## Responsive behavior
-
-- Mobile: compact navigation labels, single-column catalogs and galleries, touch-friendly controls
-- Tablet: two-column service, product, project, and certificate layouts where space permits
-- Desktop and wide screens: three-column content grids capped at a readable maximum width
-- Product dialogs use dynamic viewport sizing so they remain usable around mobile browser controls
-
-## Deployment
-
-Deploy the generated `dist/` directory after running `npm run build`. Configure the hosting provider to serve `index.html` as the fallback for client-side routes.
+Company details, filters, products, projects, and certificate paths are in `src/data/companies.js`. Site-wide SEO settings are in `src/data/site.js`.

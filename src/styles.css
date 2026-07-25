@@ -50,7 +50,7 @@ a {
 }
 
 .company-page--electronics {
-  background-image: url("/assets/electronics-circuit-paper.png");
+  background-image: url("/assets/electronics-circuit-paper.webp");
   background-repeat: repeat-y;
 }
 
@@ -59,7 +59,7 @@ a {
   --brand-accent: #f5a000;
   --brand-accent-dark: #19723d;
   background-color: #f7f9f8;
-  background-image: url("/assets/solar-energy-paper.png");
+  background-image: url("/assets/solar-energy-paper.webp");
   background-repeat: no-repeat;
 }
 

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 import { EnvelopeSimple, Phone, X } from "@phosphor-icons/react";
+import Image from "next/image";
 
 export function ProductModal({ product, company, onClose }) {
   useEffect(() => {
@@ -21,22 +21,18 @@ export function ProductModal({ product, company, onClose }) {
   const solar = company.theme === "solar";
 
   return (
-    <motion.div className="fixed inset-0 z-100 grid place-items-center bg-slate-950/70 p-2.5 backdrop-blur-md sm:p-4 md:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
-      <motion.section
+    <div className="fixed inset-0 z-100 grid place-items-center bg-slate-950/70 p-2.5 backdrop-blur-md sm:p-4 md:p-6" onMouseDown={onClose}>
+      <section
         className="relative grid max-h-[calc(100dvh-20px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-300 bg-white shadow-[0_28px_80px_rgba(0,0,0,.28)] sm:max-h-[calc(100dvh-32px)] sm:rounded-2xl md:max-h-[calc(100dvh-48px)] md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 12, scale: 0.98 }}
-        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button className="absolute right-4 top-4 z-2 grid size-10 place-items-center rounded-full border border-slate-200 bg-white/95 text-xl text-[var(--brand-dark)] shadow-md hover:border-[var(--brand-accent)]" type="button" onClick={onClose} aria-label="Close product details" autoFocus><X /></button>
+        <button className="absolute right-4 top-4 z-2 grid size-10 cursor-pointer place-items-center rounded-full border border-slate-200 bg-white/95 text-xl text-[var(--brand-dark)] shadow-md hover:border-[var(--brand-accent)]" type="button" onClick={onClose} aria-label="Close product details" autoFocus><X /></button>
 
         <div className="relative h-[clamp(190px,34dvh,280px)] overflow-hidden bg-slate-100 md:h-auto md:min-h-[520px]">
-          <img className={`absolute inset-0 h-full w-full ${solar ? "object-contain" : "object-cover"}`} src={product.image} alt="" />
+          <Image className={solar ? "object-contain" : "object-cover"} src={product.image} alt="" fill sizes="(max-width: 767px) 100vw, 480px" />
         </div>
 
         <div className="self-center px-5 py-7 sm:px-7 sm:py-9 md:px-10 lg:px-12 lg:py-13">
@@ -55,8 +51,8 @@ export function ProductModal({ product, company, onClose }) {
             <ContactLink href={`mailto:gmeamarketingcorp@gmail.com?subject=${emailSubject}`} label="Email" value="gmeamarketingcorp@gmail.com" icon={<EnvelopeSimple weight="fill" />} email />
           </div>
         </div>
-      </motion.section>
-    </motion.div>
+      </section>
+    </div>
   );
 }
 
