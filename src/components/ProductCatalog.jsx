@@ -19,6 +19,9 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
       <header className="mb-7">
         <span className="text-[11px] font-black uppercase tracking-[.22em] text-[var(--brand-accent-dark)]">{company.signature}</span>
         <h1 className="mt-4 text-[clamp(32px,4.6vw,62px)] font-bold leading-[.98] tracking-[-.05em] text-[var(--brand-dark)]">{company.heading}</h1>
+        {company.description && (
+          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{company.description}</p>
+        )}
       </header>
 
       <div className="scrollbar-none mb-6 flex gap-2 overflow-x-auto border-t border-slate-200 pt-4" role="tablist" aria-label="Product categories">
@@ -38,7 +41,7 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
 
       <motion.div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" layout>
         <AnimatePresence mode="popLayout">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <motion.article
               key={product.name}
               layout
@@ -58,7 +61,16 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
               }}
             >
               <div className={`${solar ? "h-[340px] bg-white sm:h-[390px] xl:h-[430px]" : "h-[220px] bg-slate-100 sm:h-[245px]"} overflow-hidden`}>
-                <img className={`h-full w-full ${solar ? "object-contain" : "object-cover"}`} src={product.image} alt={product.name} />
+                <img
+                  className={`h-full w-full ${solar ? "object-contain" : "object-cover"}`}
+                  src={product.image}
+                  alt={`${product.name} from ${company.label}`}
+                  width="1200"
+                  height="800"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                />
               </div>
               <div className="p-5.5">
                 <h2 className="min-h-13 text-xl font-bold leading-snug tracking-[-.025em] text-[var(--brand-dark)]">{product.name}</h2>
