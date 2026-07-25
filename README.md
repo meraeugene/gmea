@@ -38,6 +38,14 @@ npm.cmd start
 
 The hosting platform must support Next.js. Vercel configures its production URL automatically; other platforms should set `NEXT_PUBLIC_SITE_URL`.
 
+### Vercel
+
+The included `vercel.json` selects the Next.js framework preset and clears any legacy Vite `dist` output override. If the existing Vercel project still displays Vite in its dashboard, open **Settings → Build and Deployment** and confirm:
+
+- Framework Preset: `Next.js`
+- Build Command: `npm run build` or the Next.js default
+- Output Directory: override disabled
+
 ## Routes
 
 | Route | Page |
