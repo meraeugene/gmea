@@ -1,7 +1,8 @@
 import "../src/styles.css";
 import { RouteEffects } from "../src/components/RouteEffects.jsx";
 import { JsonLd } from "../src/components/JsonLd.jsx";
-import { organization, seo, siteUrl } from "../src/data/site.js";
+import { SiteFooter } from "../src/components/SiteFooter.jsx";
+import { localBusinessJsonLd, seo, siteUrl } from "../src/data/site.js";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,37 +29,14 @@ export const metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: organization.name,
-      url: siteUrl,
-      logo: `${siteUrl}/assets/gmea-logo.jpg`,
-      email: organization.email,
-      telephone: organization.phones,
-      areaServed: { "@type": "Country", name: "Philippines" },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "GMEA",
-      publisher: { "@id": `${siteUrl}/#organization` },
-      inLanguage: "en-PH",
-    },
-  ],
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en-PH">
       <body>
-        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={localBusinessJsonLd()} />
         <RouteEffects />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: "GMEA Marketing Corporation",
     short_name: "GMEA",
-    description: "Electronics, solar energy, and heavy equipment rental solutions in the Philippines.",
+    description: "Electronics, solar energy, and heavy equipment rental solutions based in Cagayan de Oro and serving Visayas and Mindanao.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

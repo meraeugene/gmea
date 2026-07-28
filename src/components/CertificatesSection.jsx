@@ -3,10 +3,10 @@ import Image from "next/image";
 export function CertificatesSection({ certificates }) {
   return (
     <section
-      className="mx-auto mt-[clamp(48px,8vw,110px)] mb-[clamp(64px,9vw,126px)] w-[min(1320px,calc(100%-2*var(--gutter)))] rounded-xl border border-slate-200 bg-white/95 px-[clamp(16px,4vw,54px)] py-[clamp(34px,6vw,82px)] shadow-[0_24px_56px_rgba(11,29,46,.1)]"
+      className="mx-auto mt-[clamp(34px,5vw,72px)] w-[min(1320px,calc(100%-2*var(--gutter)))] rounded-xl border border-slate-200 bg-white/95 px-[clamp(16px,4vw,54px)] py-[clamp(34px,5vw,68px)] shadow-[0_24px_56px_rgba(11,29,46,.1)]"
       id="certificates"
     >
-      <header className="mb-[clamp(32px,4vw,52px)] max-w-180">
+      <header className="mb-[clamp(28px,4vw,44px)] max-w-180">
         <span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--brand-accent-dark)]">Professional development</span>
         <h2 className="my-3 text-[clamp(32px,4.8vw,64px)] font-bold leading-[.98] tracking-[-.05em] text-[var(--brand-dark)]">Certificates &amp; Training</h2>
       </header>

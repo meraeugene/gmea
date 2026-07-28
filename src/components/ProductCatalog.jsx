@@ -1,5 +1,6 @@
 import { ArrowRight } from "@phosphor-icons/react";
 import Image from "next/image";
+import { organization } from "../data/site.js";
 
 export function ProductCatalog({ company, filter, products, onFilter, onSelect }) {
   const solar = company.theme === "solar";
@@ -14,6 +15,12 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
         <h1 className="mt-4 text-[clamp(32px,4.6vw,62px)] font-bold leading-[.98] tracking-[-.05em] text-[var(--brand-dark)]">{company.heading}</h1>
         {company.description && (
           <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{company.description}</p>
+        )}
+        {company.catalogCta && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)]" href={`tel:${organization.phones[0]}`}>Call for a quotation</a>
+            <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-black text-[var(--brand-dark)]" href={`mailto:${organization.email}?subject=${encodeURIComponent("Solar panel installation quotation")}`}>Email GMEA</a>
+          </div>
         )}
       </header>
 

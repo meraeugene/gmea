@@ -45,7 +45,8 @@ export const companies = {
     logoHeight: 1254,
     theme: "electronics",
     signature: "Smart technology solutions",
-    heading: "Solutions & Services",
+    heading: "Electronics Services in Cagayan de Oro",
+    description: "GMEA supplies, installs, and supports CCTV, fire alarm and FDAS, fiber optics, structured cabling, business networks, access control, communications, automation, and related electronic systems.",
     filters: ["All services", "Security", "Connectivity", "Safety & Comms", "Automation", "Infrastructure", "Support"],
     products: [
       { name: "CCTV & Video Analytics", category: "Security", price: "Talk to our team", image: "/assets/products/electronics/cctv-video-analytics.webp", details: ["Analog cameras — 2MP", "IP cameras — Bullet, Dome, and PTZ", "IP camera resolutions — 2MP, 4MP, and 8MP"] },
@@ -77,7 +78,9 @@ export const companies = {
     logoHeight: 1024,
     theme: "solar",
     signature: "Solar solutions",
-    heading: "Featured Products",
+    heading: "Solar Panel Installation in Cagayan de Oro",
+    description: "Explore GMEA Sunpower hybrid solar packages for homes and businesses. Installation and commissioning are included in the listed configurations, subject to site assessment and confirmed project requirements.",
+    catalogCta: true,
     filters: ["All products", "Home solar", "Business", "Hybrid systems"],
     products: [
       { name: "3kW Hybrid Solar System", category: "Home solar", price: "₱262,500", image: "/solar-package/package1.png", details: ["6 solar panels", "51.2V 100Ah battery", "Installation and commissioning included"] },
@@ -96,7 +99,8 @@ export const companies = {
     logoHeight: 1024,
     theme: "rental",
     signature: "Reliable heavy equipment for every jobsite",
-    heading: "Backhoe & Dump Truck Rental",
+    heading: "Heavy Equipment Rental in Cagayan de Oro",
+    description: "Choose a full-size or compact backhoe for excavation and site work, or a six-wheel dump truck for construction hauling. Contact GMEA for a quotation based on the jobsite and project scope.",
     filters: ["All equipment", "Backhoes", "Dump trucks"],
     products: [
       {
