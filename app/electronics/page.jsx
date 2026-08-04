@@ -1,5 +1,6 @@
 import { CompanyPage } from "../../src/views/CompanyPage.jsx";
 import { CertificatesSection } from "../../src/components/CertificatesSection.jsx";
+import { ElectronicsSolutions } from "../../src/components/ElectronicsSolutions.jsx";
 import { HubServiceLinks } from "../../src/components/HubServiceLinks.jsx";
 import { JsonLd } from "../../src/components/JsonLd.jsx";
 import { companies, electronicsCertificates } from "../../src/data/companies.js";
@@ -13,6 +14,7 @@ export default function ElectronicsPage() {
     <>
       <JsonLd data={companyJsonLd(companies.electronics, "/electronics", seo.electronics.description)} />
       <CompanyPage company={companies.electronics}>
+        <ElectronicsSolutions />
         <CertificatesSection certificates={electronicsCertificates} />
         <HubServiceLinks
           title="CCTV, fire alarm, fiber, and networking"

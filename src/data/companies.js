@@ -35,6 +35,44 @@ export const solarProjects = [
   { image: "/projects/solar/client6.jpg", title: "Solar System Handover with Our Client", width: 960, height: 1280 },
 ];
 
+export const electronicsSolutions = [
+  {
+    image: "/assets/products/electronics/server-room-network-infrastructure.png",
+    title: "Server Room & Network Infrastructure",
+    alt: "GMEA Electronics server room and network infrastructure solutions",
+    width: 1122,
+    height: 1402,
+  },
+  {
+    image: "/assets/products/electronics/fiber-optic-solutions.png",
+    title: "Fiber Optic Solutions",
+    alt: "GMEA Electronics fiber optic termination, backbone, and testing solutions",
+    width: 1122,
+    height: 1402,
+  },
+  {
+    image: "/assets/products/electronics/structured-cabling-systems.png",
+    title: "Structured Cabling Systems",
+    alt: "GMEA Electronics structured cabling system installation and cable management",
+    width: 1122,
+    height: 1402,
+  },
+  {
+    image: "/assets/products/electronics/wireless-telecom-solutions.png",
+    title: "Wireless & Telecom Solutions",
+    alt: "GMEA Electronics wireless coverage and telecom installation solutions",
+    width: 1122,
+    height: 1402,
+  },
+  {
+    image: "/assets/products/electronics/cable-pathways-management.png",
+    title: "Cable Pathways & Management",
+    alt: "GMEA Electronics protected cable pathways and organized cable management",
+    width: 1122,
+    height: 1402,
+  },
+];
+
 export const companies = {
   electronics: {
     label: "GMEA Electronics & CCTV",
