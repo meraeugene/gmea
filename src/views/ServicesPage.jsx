@@ -11,7 +11,7 @@ export function ServicesPage() {
         <div className="mx-auto max-w-330">
           <header className="max-w-4xl">
             <p className="text-xs font-black uppercase tracking-[.22em] text-blue-700">GMEA Marketing Corporation</p>
-            <h1 className="mt-4 text-[clamp(40px,6vw,72px)] font-black leading-[.95] tracking-[-.055em] text-slate-950" id="companies-heading">Browse GMEA Services in Cagayan de Oro</h1>
+            <h1 className="mt-4 text-[clamp(34px,4.6vw,58px)] font-black leading-[1.02] tracking-[-.045em] text-slate-950" id="companies-heading">Browse GMEA Services in Cagayan de Oro</h1>
             <p className="mt-5 max-w-3xl text-lg leading-7 text-slate-600">Choose GMEA Electronics, Sunpower Solutions, or Rentals to browse the products and services available for your property, business, or jobsite.</p>
           </header>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
@@ -29,7 +29,7 @@ export function ServicesPage() {
         <div className="mx-auto max-w-330">
           <header className="max-w-3xl">
             <p className="text-xs font-black uppercase tracking-[.2em] text-blue-700">Local and regional services</p>
-            <h2 className="mt-3 text-[clamp(34px,5vw,62px)] font-bold leading-none tracking-[-.05em] text-slate-950" id="services-heading">Solutions for properties, businesses, and jobsites</h2>
+            <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-bold leading-[1.05] tracking-[-.04em] text-slate-950" id="services-heading">Solutions for properties, businesses, and jobsites</h2>
             <p className="mt-5 text-lg leading-7 text-slate-600">Choose a service to see available solutions, project steps, service coverage, common questions, and quotation details.</p>
           </header>
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -53,7 +53,7 @@ export function ServicesPage() {
         <div className="mx-auto grid max-w-330 items-end gap-8 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="text-xs font-black uppercase tracking-[.22em] text-blue-400">About GMEA</p>
-            <h2 className="mt-4 max-w-5xl text-[clamp(34px,5vw,60px)] font-black leading-[.98] tracking-[-.05em]" id="about-gmea-heading">Electronics contractor in Cagayan de Oro</h2>
+            <h2 className="mt-4 max-w-5xl text-[clamp(30px,4vw,48px)] font-black leading-[1.05] tracking-[-.04em]" id="about-gmea-heading">Electronics contractor in Cagayan de Oro</h2>
             <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg">
               GMEA delivers CCTV, fire alarm and FDAS, fiber and network installation, solar power systems, backhoe rental, and dump truck rental from Cagayan de Oro for serviceable projects across Visayas and Mindanao.
             </p>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-archivo), Arial, sans-serif;
   font-synthesis: none;
   color: #0b1d2e;
   background: #fff;
@@ -18,6 +18,18 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background: #fff;
+  font-family: inherit;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
 }
 
 #root {

@@ -24,7 +24,7 @@ export function ServiceLandingPage({ service }) {
               <span aria-current="page">{service.serviceName}</span>
             </nav>
             <p className="text-xs font-black uppercase tracking-[.2em] text-[var(--brand-accent-dark)]">{service.eyebrow}</p>
-            <h1 className="mt-4 text-[clamp(38px,5.6vw,72px)] font-black leading-[.95] tracking-[-.055em] text-[var(--brand-dark)]">{service.h1}</h1>
+            <h1 className="mt-4 text-[clamp(34px,4.6vw,58px)] font-black leading-[1.02] tracking-[-.045em] text-[var(--brand-dark)]">{service.h1}</h1>
             <p className="mt-6 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{service.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)] shadow-sm" href={`tel:${organization.phones[0]}`}>Call for a quotation</a>

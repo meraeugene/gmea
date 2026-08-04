@@ -8,7 +8,7 @@ export function ServiceDetails({ service, standalone = false }) {
     <>
       <section className="px-[clamp(20px,5vw,72px)] py-[clamp(48px,6vw,80px)]" aria-labelledby={`${service.seoKey}-solutions-heading`}>
         <p className="text-xs font-black uppercase tracking-[.18em] text-[var(--brand-accent-dark)]">Available solutions</p>
-        <h2 className="mt-3 max-w-3xl text-[clamp(30px,4vw,52px)] font-bold leading-none tracking-[-.045em] text-[var(--brand-dark)]" id={`${service.seoKey}-solutions-heading`}>{service.solutionsTitle}</h2>
+        <h2 className="mt-3 max-w-3xl text-[clamp(28px,3.5vw,44px)] font-bold leading-[1.05] tracking-[-.04em] text-[var(--brand-dark)]" id={`${service.seoKey}-solutions-heading`}>{service.solutionsTitle}</h2>
         <div className="mt-9 grid gap-4 md:grid-cols-2">
           {service.solutions.map((solution) => (
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6" key={solution.title}>
@@ -38,7 +38,7 @@ export function ServiceDetails({ service, standalone = false }) {
 
       <section className="border-t border-slate-200 px-[clamp(20px,5vw,72px)] py-[clamp(48px,6vw,80px)]" aria-labelledby={`${service.seoKey}-process-heading`}>
         <p className="text-xs font-black uppercase tracking-[.18em] text-[var(--brand-accent-dark)]">How it works</p>
-        <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-bold tracking-[-.045em] text-[var(--brand-dark)]" id={`${service.seoKey}-process-heading`}>From inquiry to project delivery</h2>
+        <h2 className="mt-3 text-[clamp(28px,3.5vw,42px)] font-bold tracking-[-.04em] text-[var(--brand-dark)]" id={`${service.seoKey}-process-heading`}>From inquiry to project delivery</h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {service.process.map((step, index) => (
             <li className="rounded-xl border border-slate-200 p-6" key={step.title}>
@@ -58,7 +58,7 @@ export function ServiceDetails({ service, standalone = false }) {
 
       <section className="border-t border-slate-200 px-[clamp(20px,5vw,72px)] py-[clamp(48px,6vw,80px)]" aria-labelledby={`${service.seoKey}-faq-heading`}>
         <p className="text-xs font-black uppercase tracking-[.18em] text-[var(--brand-accent-dark)]">Common questions</p>
-        <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-bold tracking-[-.045em] text-[var(--brand-dark)]" id={`${service.seoKey}-faq-heading`}>{service.serviceName} FAQs</h2>
+        <h2 className="mt-3 text-[clamp(28px,3.5vw,42px)] font-bold tracking-[-.04em] text-[var(--brand-dark)]" id={`${service.seoKey}-faq-heading`}>{service.serviceName} FAQs</h2>
         <div className="mt-8 grid gap-4">
           {service.faqs.map((faq) => (
             <details className="group rounded-xl border border-slate-200 bg-white p-5 open:bg-slate-50" key={faq.question}>
@@ -73,7 +73,7 @@ export function ServiceDetails({ service, standalone = false }) {
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="text-xs font-black uppercase tracking-[.18em] text-[var(--brand-accent-dark)]">Request a quotation</p>
-            <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-bold tracking-[-.045em] text-[var(--brand-dark)]">Tell us about your project</h2>
+            <h2 className="mt-3 text-[clamp(28px,3.5vw,42px)] font-bold tracking-[-.04em] text-[var(--brand-dark)]">Tell us about your project</h2>
             <p className="mt-5 max-w-4xl leading-7 text-slate-600">{service.quoteNote}</p>
           </div>
           <div className="flex flex-col gap-2 lg:min-w-58">

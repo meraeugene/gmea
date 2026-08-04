@@ -12,7 +12,7 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
     >
       <header className="mb-7">
         <span className="text-[11px] font-black uppercase tracking-[.22em] text-[var(--brand-accent-dark)]">{company.signature}</span>
-        <h1 className="mt-4 text-[clamp(32px,4.6vw,62px)] font-bold leading-[.98] tracking-[-.05em] text-[var(--brand-dark)]">{company.heading}</h1>
+        <h1 className="mt-4 text-[clamp(32px,4vw,52px)] font-bold leading-[1.04] tracking-[-.04em] text-[var(--brand-dark)]">{company.heading}</h1>
         {company.description && (
           <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{company.description}</p>
         )}

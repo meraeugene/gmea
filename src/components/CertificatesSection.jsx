@@ -8,7 +8,7 @@ export function CertificatesSection({ certificates }) {
     >
       <header className="mb-[clamp(28px,4vw,44px)] max-w-180">
         <span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--brand-accent-dark)]">Professional development</span>
-        <h2 className="my-3 text-[clamp(32px,4.8vw,64px)] font-bold leading-[.98] tracking-[-.05em] text-[var(--brand-dark)]">Certificates &amp; Training</h2>
+        <h2 className="my-3 text-[clamp(28px,3.5vw,44px)] font-bold leading-[1.05] tracking-[-.04em] text-[var(--brand-dark)]">Certificates &amp; Training</h2>
       </header>
       <div className="columns-1 gap-4.5 md:columns-2 xl:columns-3">
         {certificates.map((item) => (

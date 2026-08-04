@@ -1,8 +1,15 @@
 import "../src/styles.css";
+import { Archivo } from "next/font/google";
 import { RouteEffects } from "../src/components/RouteEffects.jsx";
 import { JsonLd } from "../src/components/JsonLd.jsx";
 import { SiteFooter } from "../src/components/SiteFooter.jsx";
 import { localBusinessJsonLd, seo, siteUrl } from "../src/data/site.js";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-archivo",
+});
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,8 +38,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-PH">
-      <body>
+    <html className={archivo.variable} lang="en-PH">
+      <body className={archivo.className}>
         <JsonLd data={localBusinessJsonLd()} />
         <RouteEffects />
         {children}

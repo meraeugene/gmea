@@ -8,7 +8,7 @@ export function SolarProjects() {
     >
       <header className="mb-6 max-w-180">
         <span className="text-[11px] font-black uppercase tracking-[.16em] text-emerald-700">Selected Installations</span>
-        <h2 className="my-3 text-[clamp(32px,4.2vw,56px)] font-bold leading-none tracking-[-.055em] text-[#08346b]">Our Solar Projects</h2>
+        <h2 className="my-3 text-[clamp(28px,3.5vw,44px)] font-bold leading-[1.05] tracking-[-.04em] text-[#08346b]">Our Solar Projects</h2>
       </header>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3.5">
