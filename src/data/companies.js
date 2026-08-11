@@ -119,13 +119,10 @@ export const companies = {
     heading: "Solar Panel Installation in Cagayan de Oro",
     description: "Explore GMEA Sunpower hybrid solar packages for homes and businesses. Installation and commissioning are included in the listed configurations, subject to site assessment and confirmed project requirements.",
     catalogCta: true,
-    filters: ["All products", "Home solar", "Business", "Hybrid systems"],
+    filters: ["All products", "Hybrid systems"],
     products: [
-      { name: "3kW Hybrid Solar System", category: "Home solar", price: "₱262,500", image: "/solar-package/package1.png", details: ["6 solar panels", "51.2V 100Ah battery", "Installation and commissioning included"] },
-      { name: "6kW Hybrid Solar System", category: "Home solar", price: "₱439,500", image: "/solar-package/package2.png", details: ["8–9 solar panels", "51.2V 200Ah battery", "Installation and commissioning included"] },
-      { name: "8kW Hybrid Solar System", category: "Hybrid systems", price: "₱504,000", image: "/solar-package/package8.png", details: ["12 solar panels", "51.2V 314Ah battery", "Hybrid inverter, wiring, installation, and commissioning included"] },
-      { name: "10kW Hybrid Solar System", category: "Business", price: "₱630,000", image: "/solar-package/package4.png", details: ["15 solar panels", "Two 51.2V 314Ah batteries", "Installation and commissioning included"] },
-      { name: "12kW Hybrid Solar System", category: "Business", price: "₱756,000", image: "/solar-package/package5.png", details: ["18 solar panels", "Two 51.2V 314Ah batteries", "Installation and commissioning included"] },
+      { name: "3kW Hybrid Solar System", category: "Hybrid systems", price: "₱189,000", image: "/solar-package/package-option-1.jpg", details: ["6 solar panels", "51.2V 100Ah battery in a single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"] },
+      { name: "6kW Hybrid Solar System", category: "Hybrid systems", price: "₱378,000", image: "/solar-package/package-option-2.jpg", details: ["8–9 solar panels optimized for 6kW", "51.2V 200Ah battery in a single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"] },
     ],
   },
   rental: {
