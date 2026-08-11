@@ -39,7 +39,7 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
         ))}
       </div>
 
-      <div className={`${solar ? "mx-auto max-w-[900px]" : "xl:grid-cols-3"} grid grid-cols-1 gap-5 md:grid-cols-2`}>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product, index) => (
             <article
               key={product.name}
