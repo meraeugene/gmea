@@ -5,9 +5,9 @@ export const siteUrl = (
 
 export const organization = {
   name: "GMEA Marketing Corporation",
-  email: "gmeamarketingcorp@gmail.com",
-  phones: ["+639171708400", "+639688537341"],
-  displayPhones: ["0917 170 8400", "0968 853 7341"],
+  email: "emvpacifico@gmail.com",
+  phones: ["+639161178667"],
+  displayPhones: ["0916 117 8667"],
   address: {
     streetAddress: "Block 02 Lot 12 Golden Glow North Commercial, Pueblo Upper Carmen",
     addressLocality: "Cagayan de Oro City",
@@ -16,6 +16,28 @@ export const organization = {
   },
   serviceAreas: ["Cagayan de Oro City", "Visayas", "Mindanao"],
 };
+
+export const categoryContacts = {
+  electronics: {
+    email: "emvpacifico@gmail.com",
+    phones: organization.phones,
+    displayPhones: organization.displayPhones,
+  },
+  solar: {
+    email: "emvpacifico@gmail.com",
+    phones: organization.phones,
+    displayPhones: organization.displayPhones,
+  },
+  rental: {
+    email: organization.email,
+    phones: organization.phones,
+    displayPhones: organization.displayPhones,
+  },
+};
+
+export function contactForTheme(theme) {
+  return categoryContacts[theme] || organization;
+}
 
 export const seo = {
   home: {

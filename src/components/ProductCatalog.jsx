@@ -1,9 +1,10 @@
 import { ArrowRight } from "@phosphor-icons/react";
 import Image from "next/image";
-import { organization } from "../data/site.js";
+import { contactForTheme } from "../data/site.js";
 
 export function ProductCatalog({ company, filter, products, onFilter, onSelect }) {
   const solar = company.theme === "solar";
+  const contact = contactForTheme(company.theme);
 
   return (
     <section
@@ -18,8 +19,8 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
         )}
         {company.catalogCta && (
           <div className="mt-6 flex flex-wrap gap-3">
-            <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)]" href={`tel:${organization.phones[0]}`}>Call for a quotation</a>
-            <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-black text-[var(--brand-dark)]" href={`mailto:${organization.email}?subject=${encodeURIComponent("Solar panel installation quotation")}`}>Email GMEA</a>
+            <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)]" href={`tel:${contact.phones[0]}`}>Call for a quotation</a>
+            <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-black text-[var(--brand-dark)]" href={`mailto:${contact.email}?subject=${encodeURIComponent("Solar panel installation quotation")}`}>Email GMEA</a>
           </div>
         )}
       </header>

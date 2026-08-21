@@ -3,10 +3,11 @@ import Link from "next/link";
 import { CompanySwitcher } from "./CompanySwitcher.jsx";
 import { JsonLd } from "./JsonLd.jsx";
 import { ServiceDetails } from "./ServiceDetails.jsx";
-import { organization, servicePageJsonLd } from "../data/site.js";
+import { contactForTheme, servicePageJsonLd } from "../data/site.js";
 
 export function ServiceLandingPage({ service }) {
   const emailSubject = encodeURIComponent(`Quotation request: ${service.serviceName}`);
+  const contact = contactForTheme(service.theme);
 
   return (
     <main className={`company-page company-page--${service.theme} flow-root min-h-screen`}>
@@ -27,8 +28,8 @@ export function ServiceLandingPage({ service }) {
             <h1 className="mt-4 text-[clamp(34px,4.6vw,58px)] font-black leading-[1.02] tracking-[-.045em] text-[var(--brand-dark)]">{service.h1}</h1>
             <p className="mt-6 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{service.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)] shadow-sm" href={`tel:${organization.phones[0]}`}>Call for a quotation</a>
-              <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-black text-[var(--brand-dark)]" href={`mailto:${organization.email}?subject=${emailSubject}`}>Email GMEA</a>
+              <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-sm font-black text-[var(--active-text)] shadow-sm" href={`tel:${contact.phones[0]}`}>Call for a quotation</a>
+              <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-black text-[var(--brand-dark)]" href={`mailto:${contact.email}?subject=${emailSubject}`}>Email GMEA</a>
             </div>
           </div>
           <div className="relative min-h-72 self-stretch bg-slate-100 lg:min-h-140">

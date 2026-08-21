@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import { RouteEffects } from "../src/components/RouteEffects.jsx";
 import { JsonLd } from "../src/components/JsonLd.jsx";
 import { SiteFooter } from "../src/components/SiteFooter.jsx";
+import { LeadChatbot } from "../src/components/LeadChatbot.jsx";
 import { localBusinessJsonLd, seo, siteUrl } from "../src/data/site.js";
 
 const archivo = Archivo({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
         <RouteEffects />
         {children}
         <SiteFooter />
+        <LeadChatbot />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { EnvelopeSimple, Phone, X } from "@phosphor-icons/react";
 import Image from "next/image";
+import { contactForTheme } from "../data/site.js";
 
 export function ProductModal({ product, company, onClose }) {
   useEffect(() => {
@@ -19,6 +20,7 @@ export function ProductModal({ product, company, onClose }) {
 
   const emailSubject = encodeURIComponent(`Inquiry: ${product.name}`);
   const solar = company.theme === "solar";
+  const contact = contactForTheme(company.theme);
 
   return (
     <div className="fixed inset-0 z-100 grid place-items-center bg-slate-950/70 p-2.5 backdrop-blur-md sm:p-4 md:p-6" onMouseDown={onClose}>
@@ -46,9 +48,8 @@ export function ProductModal({ product, company, onClose }) {
           <p className="mb-6 text-sm leading-relaxed text-slate-500">Talk directly with our team for availability, recommendations, and project requirements.</p>
 
           <div className="grid grid-cols-1 border-t border-slate-200 sm:grid-cols-2" aria-label="GMEA contact information">
-            <ContactLink href="tel:+639171708400" label="Phone" value="0917 170 8400" icon={<Phone weight="fill" />} />
-            <ContactLink href="tel:+639688537341" label="Phone" value="0968 853 7341" icon={<Phone weight="fill" />} second />
-            <ContactLink href={`mailto:gmeamarketingcorp@gmail.com?subject=${emailSubject}`} label="Email" value="gmeamarketingcorp@gmail.com" icon={<EnvelopeSimple weight="fill" />} email />
+            <ContactLink href={`tel:${contact.phones[0]}`} label="Phone" value={contact.displayPhones[0]} icon={<Phone weight="fill" />} />
+            <ContactLink href={`mailto:${contact.email}?subject=${emailSubject}`} label="Email" value={contact.email} icon={<EnvelopeSimple weight="fill" />} email />
           </div>
         </div>
       </section>
@@ -56,13 +57,13 @@ export function ProductModal({ product, company, onClose }) {
   );
 }
 
-function ContactLink({ href, label, value, icon, second = false, email = false }) {
+function ContactLink({ href, label, value, icon, email = false }) {
   return (
-    <a className={`${email ? "border-t sm:col-span-2" : ""} ${second ? "border-t sm:border-l sm:border-t-0 sm:pl-4" : ""} flex min-w-0 items-center gap-3 border-slate-200 py-4.5 pr-4 text-[var(--brand-dark)] transition-colors hover:text-[var(--brand-accent-dark)]`} href={href}>
+    <a className={`${email ? "border-t sm:col-span-2" : ""} flex min-w-0 items-center gap-3 border-slate-200 py-4.5 pr-4 text-[var(--brand-dark)] transition-colors hover:text-[var(--brand-accent-dark)]`} href={href}>
       <span className="shrink-0 text-2xl text-[var(--brand-accent-dark)]">{icon}</span>
       <span className="min-w-0">
         <small className="mb-1 block text-[10px] font-extrabold uppercase tracking-[.11em] text-slate-500">{label}</small>
-        <strong className={`${email ? "text-sm sm:text-base" : "text-lg"} block [overflow-wrap:anywhere] tracking-[-.02em]`}>{value}</strong>
+        <strong className={`${email ? "whitespace-nowrap text-sm sm:text-base" : "text-lg"} block tracking-[-.02em]`}>{value}</strong>
       </span>
     </a>
   );

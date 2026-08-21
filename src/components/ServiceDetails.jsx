@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { organization } from "../data/site.js";
+import { contactForTheme } from "../data/site.js";
 
 export function ServiceDetails({ service, standalone = false }) {
   const emailSubject = encodeURIComponent(`Quotation request: ${service.serviceName}`);
+  const contact = contactForTheme(service.theme);
 
   const content = (
     <>
@@ -77,10 +78,10 @@ export function ServiceDetails({ service, standalone = false }) {
             <p className="mt-5 max-w-4xl leading-7 text-slate-600">{service.quoteNote}</p>
           </div>
           <div className="flex flex-col gap-2 lg:min-w-58">
-            {organization.phones.map((phone, index) => (
-              <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-center text-sm font-black text-[var(--active-text)]" href={`tel:${phone}`} key={phone}>{organization.displayPhones[index]}</a>
+            {contact.phones.map((phone, index) => (
+              <a className="rounded-lg bg-[var(--brand-dark)] px-5 py-3 text-center text-sm font-black text-[var(--active-text)]" href={`tel:${phone}`} key={phone}>{contact.displayPhones[index]}</a>
             ))}
-            <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-center text-sm font-black text-[var(--brand-dark)]" href={`mailto:${organization.email}?subject=${emailSubject}`}>Email for a quote</a>
+            <a className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-center text-sm font-black text-[var(--brand-dark)]" href={`mailto:${contact.email}?subject=${emailSubject}`}>Email for a quote</a>
           </div>
         </div>
         <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-6 text-sm font-bold">

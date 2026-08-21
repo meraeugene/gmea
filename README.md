@@ -20,6 +20,10 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+### Lead chatbot email
+
+Copy `.env.example` to `.env.local` and provide the Gmail SMTP sender and a newly generated Google app password. The chatbot sends Electronics, Solar, and Rentals requests to `INQUIRY_TO_EMAIL`, including the selected category, service, and callback number. Configure the same environment variables in Vercel before deploying; never commit `.env.local`.
+
 ## Production
 
 The canonical production origin is `https://www.gmeamarketing.online`. Set it explicitly before building so canonical URLs, structured data, the sitemap, and Open Graph URLs remain consistent:
