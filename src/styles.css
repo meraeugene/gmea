@@ -144,3 +144,17 @@ button:not(:disabled),
     animation-iteration-count: 1 !important;
   }
 }
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(6, 24, 44, .12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
