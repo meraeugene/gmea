@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowLeft, ChatCircleDots, CheckCircle, Circuitry, Phone, Sun, Tractor, X } from "@phosphor-icons/react";
+import { CaretLeft, ChatCircleDots, CheckCircle, Circuitry, Phone, Sun, Tractor, X } from "@phosphor-icons/react";
 import { inquiryCategories, inquiryCategoryIds, normalizePhilippineMobile } from "../data/inquiryOptions.js";
 
 const categoryStyle = {
@@ -284,7 +284,7 @@ export function LeadChatbot() {
 
             {step !== "category" && step !== "success" && (
               <footer className="flex shrink-0 items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-3">
-                <button type="button" className="flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-bold text-slate-700 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-500" onClick={goBack}><ArrowLeft aria-hidden="true" size={17} weight="bold" /> Back</button>
+                <button type="button" className="flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-bold text-slate-700 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-500" onClick={goBack}><CaretLeft aria-hidden="true" size={17} weight="bold" /> Back</button>
                 <button type="button" className="min-h-10 rounded-lg px-2 text-sm font-bold text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500" onClick={startOver}>Start over</button>
               </footer>
             )}
