@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export function HubServiceLinks({ title, description, services }) {
   return (
@@ -18,7 +19,7 @@ export function HubServiceLinks({ title, description, services }) {
             <div className="p-5">
               <h3 className="text-xl font-bold text-[var(--brand-dark)]">{service.serviceName}</h3>
               <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">{service.intro}</p>
-              <Link className="mt-5 inline-flex text-sm font-black text-[var(--brand-accent-dark)] hover:underline" href={service.path}>View service details →</Link>
+              <Link className="group mt-5 inline-flex items-center gap-1.5 text-sm font-black text-[var(--brand-accent-dark)] hover:underline" href={service.path}>View service details <ArrowRight aria-hidden="true" size={16} weight="bold" className="transition-transform group-hover:translate-x-0.5" /></Link>
             </div>
           </article>
         ))}
