@@ -1,82 +1,70 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { companyList } from "../data/companies.js";
 import { serviceCards } from "../data/services.js";
 import { organization } from "../data/site.js";
 
 export function ServicesPage() {
   return (
-    <main className="min-h-screen bg-white text-slate-950">
-      <div className="mx-auto max-w-5xl px-[var(--gutter)]">
-        <header className="flex items-center justify-between py-6">
-          <Link href="/" className="text-sm font-black tracking-[-.02em]">GMEA</Link>
-          <a className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950" href={`tel:${organization.phones[0]}`}>
-            <Phone aria-hidden="true" size={16} weight="bold" />
-            {organization.displayPhones[0]}
-          </a>
-        </header>
-
-        <section className="pt-[clamp(48px,10vw,120px)] pb-[clamp(48px,8vw,96px)]" aria-labelledby="companies-heading">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-slate-400">GMEA Marketing Corporation</p>
-          <h1 className="mt-5 max-w-3xl text-[clamp(34px,5vw,60px)] font-bold leading-[1.02] tracking-[-.045em]" id="companies-heading">
-            Browse GMEA Services in Cagayan de Oro
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-7 text-slate-500">
-            Electronics, solar, and equipment rental for properties, businesses, and jobsites across Visayas and Mindanao.
-          </p>
-        </section>
-
-        <section aria-label="GMEA companies" className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-3">
-          {companyList.map((company) => (
-            <Link
-              key={company.path}
-              href={company.path}
-              className="group flex items-center gap-4 bg-white p-5 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600"
-            >
-              <Image className="size-14 shrink-0 rounded-xl object-cover" src={company.logo} alt="" width={112} height={112} priority />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold">{company.navLabel}</span>
-                <span className="mt-0.5 block truncate text-xs text-slate-500">{company.signature}</span>
-              </span>
-              <ArrowUpRight aria-hidden="true" size={18} className="shrink-0 text-slate-300 transition-colors group-hover:text-slate-950" />
-            </Link>
-          ))}
-        </section>
-
-        <section className="py-[clamp(64px,10vw,128px)]" aria-labelledby="services-heading">
-          <h2 className="text-xs font-semibold uppercase tracking-[.2em] text-slate-400" id="services-heading">Services</h2>
-          <ul className="mt-6 border-t border-slate-200">
-            {serviceCards.map((service) => (
-              <li key={service.href} className="border-b border-slate-200">
-                <Link
-                  href={service.href}
-                  className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                >
-                  <span className="text-[clamp(20px,2.4vw,28px)] font-semibold tracking-[-.03em] transition-transform duration-200 group-hover:translate-x-1">
-                    {service.title}
-                  </span>
-                  <ArrowUpRight aria-hidden="true" size={22} className="shrink-0 text-slate-300 transition-colors group-hover:text-slate-950" />
-                  <span className="sr-only">View {service.title.toLowerCase()}</span>
-                </Link>
-              </li>
+    <main className="min-h-screen bg-slate-100">
+      <section className="border-b border-slate-200 bg-white px-[var(--gutter)] py-[clamp(52px,8vw,96px)]" aria-labelledby="companies-heading">
+        <div className="mx-auto max-w-330">
+          <header className="max-w-4xl">
+            <p className="text-xs font-black uppercase tracking-[.22em] text-blue-700">GMEA Marketing Corporation</p>
+            <h1 className="mt-4 text-[clamp(34px,4.6vw,58px)] font-black leading-[1.02] tracking-[-.045em] text-slate-950" id="companies-heading">Browse GMEA Services in Cagayan de Oro</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-7 text-slate-600">Choose GMEA Electronics, Sunpower Solutions, or Rentals to browse the products and services available for your property, business, or jobsite.</p>
+          </header>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {companyList.map((company) => (
+              <Link className="rounded-2xl border border-slate-200 bg-slate-50 p-3 transition-[border-color,box-shadow,transform] hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue-600" href={company.path} key={company.path}>
+                <Image className="h-auto w-full rounded-xl" src={company.logo} alt={`${company.label} products and services`} width={company.logoWidth} height={company.logoHeight} sizes="(max-width: 767px) calc(100vw - 48px), 30vw" priority />
+                <span className="block px-3 py-4 text-center text-sm font-black text-slate-900">Open {company.label}</span>
+              </Link>
             ))}
-          </ul>
-        </section>
-
-        <section className="flex flex-col items-start justify-between gap-6 border-t border-slate-200 py-[clamp(48px,7vw,80px)] sm:flex-row sm:items-center" aria-labelledby="about-gmea-heading">
-          <div>
-            <h2 className="text-2xl font-bold tracking-[-.03em]" id="about-gmea-heading">Electronics contractor in Cagayan de Oro</h2>
-            <p className="mt-2 text-sm text-slate-500">Tell us about your project and we&rsquo;ll send a quotation.</p>
           </div>
-          <a
-            className="rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
-            href={`mailto:${organization.email}?subject=${encodeURIComponent("GMEA project quotation request")}`}
-          >
-            Request a quotation
-          </a>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <section className="px-[var(--gutter)] py-[clamp(54px,8vw,104px)]" aria-labelledby="services-heading">
+        <div className="mx-auto max-w-330">
+          <header className="max-w-3xl">
+            <p className="text-xs font-black uppercase tracking-[.2em] text-blue-700">Local and regional services</p>
+            <h2 className="mt-3 text-[clamp(30px,4vw,48px)] font-bold leading-[1.05] tracking-[-.04em] text-slate-950" id="services-heading">Solutions for properties, businesses, and jobsites</h2>
+            <p className="mt-5 text-lg leading-7 text-slate-600">Choose a service to see available solutions, project steps, service coverage, common questions, and quotation details.</p>
+          </header>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {serviceCards.map((service) => (
+              <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(11,29,46,.07)]" key={service.href}>
+                <div className="relative h-56 bg-slate-200">
+                  <Image className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" src={service.image} alt={service.imageAlt} fill sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 46vw, 410px" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold tracking-[-.035em] text-slate-950">{service.title}</h3>
+                  <p className="mt-3 line-clamp-4 text-sm leading-6 text-slate-600">{service.description}</p>
+                  <Link className="group/link mt-5 inline-flex items-center gap-1.5 font-black text-blue-700 hover:underline" href={service.href}>View {service.title.toLowerCase()} <ArrowRight aria-hidden="true" size={17} weight="bold" className="transition-transform group-hover/link:translate-x-0.5" /></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-800 bg-slate-950 px-[var(--gutter)] py-[clamp(52px,7vw,88px)] text-white" aria-labelledby="about-gmea-heading">
+        <div className="mx-auto grid max-w-330 items-end gap-8 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[.22em] text-blue-400">About GMEA</p>
+            <h2 className="mt-4 max-w-5xl text-[clamp(30px,4vw,48px)] font-black leading-[1.05] tracking-[-.04em]" id="about-gmea-heading">Electronics contractor in Cagayan de Oro</h2>
+            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg">
+              GMEA delivers CCTV, fire alarm and FDAS, fiber and network installation, solar power systems, backhoe rental, and dump truck rental from Cagayan de Oro for serviceable projects across Visayas and Mindanao.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:max-w-64 lg:flex-col">
+            <a className="rounded-lg bg-white px-5 py-3 text-center text-sm font-black text-slate-950" href={`tel:${organization.phones[0]}`}>Call {organization.displayPhones[0]}</a>
+            <a className="rounded-lg border border-slate-600 px-5 py-3 text-center text-sm font-black text-white hover:border-slate-400" href={`mailto:${organization.email}?subject=${encodeURIComponent("GMEA project quotation request")}`}>Request a quotation</a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
