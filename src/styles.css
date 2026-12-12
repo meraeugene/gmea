@@ -41,7 +41,7 @@ img {
   max-width: 100%;
 }
 
-section {
+section:not([role="dialog"]) {
   content-visibility: auto;
   contain-intrinsic-size: 800px;
 }

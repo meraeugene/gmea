@@ -33,8 +33,8 @@ export function ProductModal({ product, company, onClose }) {
       onPointerDown={(event) => { pressStartedOnBackdrop.current = event.target === event.currentTarget; }}
       onClick={(event) => { if (pressStartedOnBackdrop.current && event.target === event.currentTarget) onClose(); pressStartedOnBackdrop.current = false; }}
     >
-      <section
-        className="relative grid max-h-[calc(100dvh-20px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-300 bg-white shadow-[0_28px_80px_rgba(0,0,0,.28)] sm:max-h-[calc(100dvh-32px)] sm:rounded-2xl md:max-h-[calc(100dvh-48px)] md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)]"
+      <div
+        className="relative grid max-h-[calc(100dvh-20px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-300 bg-white shadow-[0_28px_80px_rgba(0,0,0,.28)] sm:max-h-[calc(100dvh-32px)] sm:rounded-2xl md:max-h-[calc(100dvh-48px)] md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)] [content-visibility:visible]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
@@ -60,7 +60,7 @@ export function ProductModal({ product, company, onClose }) {
             <ContactLink href={`mailto:${contact.email}?subject=${emailSubject}`} label="Email" value={contact.email} icon={<EnvelopeSimple weight="fill" />} email />
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
