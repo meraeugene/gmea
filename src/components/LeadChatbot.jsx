@@ -40,6 +40,7 @@ export function LeadChatbot() {
   const launcherRef = useRef(null);
   const headingRef = useRef(null);
   const phoneRef = useRef(null);
+  const panelRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState("category");
   const [categoryId, setCategoryId] = useState(null);
@@ -57,10 +58,15 @@ export function LeadChatbot() {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") closeChat();
     };
+    const handlePointerDown = (event) => {
+      if (panelRef.current && !panelRef.current.contains(event.target)) closeChat();
+    };
     window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [open]);
 
@@ -173,8 +179,9 @@ export function LeadChatbot() {
 
       {open && (
         <>
-          <div className="fixed inset-0 z-60 cursor-pointer bg-slate-950/35 backdrop-blur-[1px] sm:hidden" aria-hidden="true" onClick={closeChat} />
+          <div className="fixed inset-0 z-60 cursor-pointer bg-slate-950/35 backdrop-blur-[1px] sm:hidden" aria-hidden="true" />
           <aside
+            ref={panelRef}
             id={panelId}
             className="lead-chat-panel fixed inset-x-3 bottom-3 z-70 flex max-h-[calc(100dvh-24px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_80px_rgba(7,29,53,.28)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
             role="dialog"
