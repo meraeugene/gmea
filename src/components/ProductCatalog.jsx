@@ -56,7 +56,7 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
                 }
               }}
             >
-              <div className={`${solar ? "h-[340px] bg-white sm:h-[390px] xl:h-[430px]" : "h-[220px] bg-slate-100 sm:h-[245px]"} relative overflow-hidden`}>
+              <div className={`${solar ? "aspect-[1122/1402] bg-white" : "h-[220px] bg-slate-100 sm:h-[245px]"} relative overflow-hidden`}>
                 <Image
                   className={solar ? "object-contain" : "object-cover"}
                   src={product.image}
