@@ -124,12 +124,12 @@ export const companies = {
       {
         name: "3kW Hybrid Solar System", kw: "3", category: "Home solar", price: "Request a quote", image: "/solar-package/3kw.webp",
         specs: [{ value: "6", label: "Panels" }, { value: "25.6V 100Ah", label: "Battery" }],
-        details: ["PV Panels: 6 pcs, 600–720W Bifacial", "Battery: 25.6V 100Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
+        details: ["PV Panels: 6 pcs, 600–720W Bifacial", "Inverter: 6kW Hybrid Inverter", "Battery: 25.6V 100Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
       },
       {
         name: "6kW Hybrid Solar System", kw: "6", category: "Home solar", price: "Request a quote", image: "/solar-package/6kw.webp",
-        specs: [{ value: "8–9", label: "Panels" }, { value: "51.2V 200Ah", label: "Battery" }],
-        details: ["PV Panels: 8–9 pcs, 600–720W Bifacial (optimized for 6kW)", "Battery: 51.2V 200Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
+        specs: [{ value: "10", label: "Panels" }, { value: "51.2V 314Ah", label: "Battery" }],
+        details: ["PV Panels: 10 pcs, 600–720W Bifacial", "Inverter: 6kW Hybrid Inverter", "Battery: 51.2V 314Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
       },
       {
         name: "8kW Hybrid Solar System", kw: "8", category: "Hybrid systems", price: "Request a quote", image: "/solar-package/8kw.webp",
