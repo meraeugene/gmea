@@ -197,15 +197,15 @@ export const companyList = Object.values(companies);
 // Until a logo is set, the brand name is shown as text.
 export const solarBrands = {
   inverters: [
-    { name: "Solis", logo: null },
-    { name: "Deye", logo: null },
-    { name: "Sungrow", logo: null },
-    { name: "Hopetrek", logo: null },
-    { name: "Huawei", logo: null },
+    { name: "Solis", logo: "/brands/solis.png" },
+    { name: "Deye", logo: "/brands/deye.png" },
+    { name: "Sungrow", logo: "/brands/sungrow.png" },
+    { name: "Hopetrek", logo: "/brands/hopetrek.png" },
+    { name: "Huawei", logo: "/brands/huawei.png" },
   ],
   batteries: [
-    { name: "Pylontech", logo: null },
-    { name: "SRNE", logo: null },
-    { name: "Calidad", logo: null },
+    { name: "Pylontech", logo: "/brands/pylontech.png" },
+    { name: "SRNE", logo: "/brands/srne.png" },
+    { name: "Calidad", logo: "/brands/calidad.png" },
   ],
 };

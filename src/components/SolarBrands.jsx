@@ -9,10 +9,10 @@ function BrandRow({ title, brands, compact }) {
         {brands.map((brand) => (
           <li
             key={brand.name}
-            className={`${compact ? "h-11 px-2" : "h-16 px-4"} grid place-items-center rounded-lg border border-slate-200 bg-white`}
+            className={`${compact ? "h-12 px-2" : "h-20 px-4"} relative grid place-items-center rounded-lg border border-slate-200 bg-white`}
           >
             {brand.logo ? (
-              <Image className={`${compact ? "max-h-6" : "max-h-9"} w-auto object-contain`} src={brand.logo} alt={brand.name} width={160} height={60} />
+              <span className={`${compact ? "inset-x-2 inset-y-2" : "inset-x-4 inset-y-3"} absolute`}><Image className="object-contain" src={brand.logo} alt={brand.name} fill sizes="200px" /></span>
             ) : (
               <span className={`${compact ? "text-xs" : "text-sm"} font-black tracking-[-.01em] text-[var(--brand-dark)]`}>{brand.name}</span>
             )}
