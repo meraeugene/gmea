@@ -12,9 +12,10 @@ const nextConfig = {
       },
     ];
   },
+  // Serve original image files as plain <img> tags instead of using
+  // Vercel's image optimization (which counts against the plan's limit).
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2678400,
+    unoptimized: true,
   },
 };
 

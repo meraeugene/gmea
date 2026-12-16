@@ -37,35 +37,35 @@ export const solarProjects = [
 
 export const electronicsSolutions = [
   {
-    image: "/assets/products/electronics/server-room-network-infrastructure.png",
+    image: "/assets/products/electronics/server-room-network-infrastructure.webp",
     title: "Server Room & Network Infrastructure",
     alt: "GMEA Electronics server room and network infrastructure solutions",
     width: 1122,
     height: 1402,
   },
   {
-    image: "/assets/products/electronics/fiber-optic-solutions.png",
+    image: "/assets/products/electronics/fiber-optic-solutions.webp",
     title: "Fiber Optic Solutions",
     alt: "GMEA Electronics fiber optic termination, backbone, and testing solutions",
     width: 1122,
     height: 1402,
   },
   {
-    image: "/assets/products/electronics/structured-cabling-systems.png",
+    image: "/assets/products/electronics/structured-cabling-systems.webp",
     title: "Structured Cabling Systems",
     alt: "GMEA Electronics structured cabling system installation and cable management",
     width: 1122,
     height: 1402,
   },
   {
-    image: "/assets/products/electronics/wireless-telecom-solutions.png",
+    image: "/assets/products/electronics/wireless-telecom-solutions.webp",
     title: "Wireless & Telecom Solutions",
     alt: "GMEA Electronics wireless coverage and telecom installation solutions",
     width: 1122,
     height: 1402,
   },
   {
-    image: "/assets/products/electronics/cable-pathways-management.png",
+    image: "/assets/products/electronics/cable-pathways-management.webp",
     title: "Cable Pathways & Management",
     alt: "GMEA Electronics protected cable pathways and organized cable management",
     width: 1122,
