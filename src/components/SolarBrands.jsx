@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { solarBrands } from "../data/companies.js";
 
 function BrandRow({ title, brands, compact }) {
@@ -28,6 +29,10 @@ export function SolarBrandLists({ compact = false }) {
     <div className={`grid ${compact ? "gap-4" : "gap-7"}`}>
       <BrandRow title="Inverter brands" brands={solarBrands.inverters} compact={compact} />
       <BrandRow title="Battery brands" brands={solarBrands.batteries} compact={compact} />
+      <p className={`${compact ? "px-3 py-2.5 text-xs" : "px-4 py-3 text-sm"} flex items-center gap-2 rounded-lg bg-emerald-50 font-bold text-emerald-900`}>
+        <ShieldCheck aria-hidden="true" weight="fill" className={`${compact ? "size-4" : "size-5"} shrink-0 text-emerald-600`} />
+        <span><span className="uppercase tracking-[.08em]">Warranty:</span> {solarBrands.warranty}</span>
+      </p>
     </div>
   );
 }

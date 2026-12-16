@@ -207,10 +207,15 @@ export const solarBrands = {
     { name: "Sungrow", logo: "/brands/sungrow.png" },
     { name: "Hopetrek", logo: "/brands/hopetrek.png" },
     { name: "Huawei", logo: "/brands/huawei.png" },
+    { name: "GoodWe", logo: null },
+    { name: "SRNE", logo: "/brands/srne.png" },
   ],
   batteries: [
     { name: "Pylontech", logo: "/brands/pylontech.png" },
     { name: "SRNE", logo: "/brands/srne.png" },
     { name: "Calidad", logo: "/brands/calidad.png" },
+    { name: "Dyness", logo: null },
+    { name: "Hopetrek", logo: "/brands/hopetrek.png" },
   ],
+  warranty: "5–10 years manufacturer’s warranty for inverters and batteries",
 };
