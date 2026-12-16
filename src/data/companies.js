@@ -217,5 +217,5 @@ export const solarBrands = {
     { name: "Dyness", logo: "/brands/dyness.png" },
     { name: "Hopetrek", logo: "/brands/hopetrek.png" },
   ],
-  warranty: "5–10 years manufacturer’s warranty for inverters and batteries",
+  warranty: "5–10 years manufacturer’s warranty on inverters and batteries",
 };
