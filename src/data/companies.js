@@ -151,6 +151,11 @@ export const companies = {
         specs: [{ value: "27", label: "Panels" }, { value: "4 pcs", label: "Batteries" }],
         details: ["PV Panels: 27 pcs, 600–720W Bifacial", "Battery: 4 batteries", "Installation and commissioning"],
       },
+      {
+        name: "20kW and Up Solar System", kw: "20+", category: "Business", price: "Request a quote", image: "/solar-package/20kw.webp",
+        specs: [{ value: "Custom", label: "Design" }, { value: "High capacity", label: "Battery" }],
+        details: ["For residential, commercial, and industrial setups", "Custom system design and installation", "High-capacity battery solutions", "Subject to onsite survey and professional EE inspection"],
+      },
     ],
   },
   rental: {
