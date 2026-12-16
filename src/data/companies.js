@@ -198,11 +198,11 @@ export const companies = {
 
 export const companyList = Object.values(companies);
 
-// Brand logos: drop files into public/brands/ and set `logo` (e.g. "/brands/solis.png").
+// Brand logos: drop files into public/brands/ and set `logo` (e.g. "/brands/solis-logo.png").
 // Until a logo is set, the brand name is shown as text.
 export const solarBrands = {
   inverters: [
-    { name: "Solis", logo: "/brands/solis.png" },
+    { name: "Solis", logo: "/brands/solis-logo.png" },
     { name: "Deye", logo: "/brands/deye.png" },
     { name: "Sungrow", logo: "/brands/sungrow.png" },
     { name: "Hopetrek", logo: "/brands/hopetrek.png" },
