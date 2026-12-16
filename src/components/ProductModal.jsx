@@ -35,15 +35,17 @@ export function ProductModal({ product, company, onClose }) {
       onClick={(event) => { if (pressStartedOnBackdrop.current && event.target === event.currentTarget) onClose(); pressStartedOnBackdrop.current = false; }}
     >
       <div
-        className="relative grid max-h-[calc(100dvh-20px)] w-full max-w-[980px] grid-cols-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-300 bg-white shadow-[0_28px_80px_rgba(0,0,0,.28)] sm:max-h-[calc(100dvh-32px)] sm:rounded-2xl md:max-h-[calc(100dvh-48px)] md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)] [content-visibility:visible]"
+        className="relative flex max-h-[calc(100dvh-20px)] w-full max-w-[980px] flex-col overflow-hidden rounded-xl border border-slate-300 bg-white shadow-[0_28px_80px_rgba(0,0,0,.28)] sm:max-h-[calc(100dvh-32px)] sm:rounded-2xl md:max-h-[calc(100dvh-48px)] [content-visibility:visible]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
       >
-        <button className="absolute right-4 top-4 z-2 grid size-10 cursor-pointer place-items-center rounded-full border border-slate-200 bg-white/95 text-xl text-[var(--brand-dark)] shadow-md hover:border-[var(--brand-accent)]" type="button" onClick={onClose} aria-label="Close product details" autoFocus><X aria-hidden="true" weight="bold" /></button>
+        {/* close button sits on the frame, so it stays visible while the content scrolls */}
+        <button className="absolute right-4 top-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-slate-200 bg-white/95 text-xl text-[var(--brand-dark)] shadow-md hover:border-[var(--brand-accent)]" type="button" onClick={onClose} aria-label="Close product details" autoFocus><X aria-hidden="true" weight="bold" /></button>
 
-        <div className="relative h-[clamp(190px,34dvh,280px)] overflow-hidden bg-slate-100 md:h-auto md:min-h-[520px]">
-          <Image className={solar ? "object-contain" : "object-cover"} src={product.image} alt="" fill sizes="(max-width: 767px) 100vw, 480px" />
+        <div className="grid min-h-0 grid-cols-1 overflow-y-auto overscroll-contain md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)]">
+        <div className={`${solar ? "h-[clamp(260px,48dvh,420px)] bg-white md:sticky md:top-0 md:h-[min(calc(100dvh-48px),620px)] md:self-start" : "h-[clamp(190px,34dvh,280px)] bg-slate-100 md:h-auto md:min-h-[520px]"} relative overflow-hidden`}>
+          <Image className={solar ? "object-contain object-top" : "object-cover"} src={product.image} alt="" fill sizes="(max-width: 767px) 100vw, 480px" />
         </div>
 
         <div className="self-center px-5 py-7 sm:px-7 sm:py-9 md:px-10 lg:px-12 lg:py-13">
@@ -61,6 +63,7 @@ export function ProductModal({ product, company, onClose }) {
             <ContactLink href={`tel:${contact.phones[0]}`} label="Phone" value={contact.displayPhones[0]} icon={<Phone weight="fill" />} />
             <ContactLink href={`mailto:${contact.email}?subject=${emailSubject}`} label="Email" value={contact.email} icon={<EnvelopeSimple weight="fill" />} email />
           </div>
+        </div>
         </div>
       </div>
     </div>
