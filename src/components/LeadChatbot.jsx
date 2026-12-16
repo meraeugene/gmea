@@ -167,13 +167,14 @@ export function LeadChatbot() {
         <button
           ref={launcherRef}
           type="button"
-          className="fixed bottom-4 right-4 z-70 flex min-h-14 items-center gap-2 rounded-full bg-[#071d35] px-5 py-3 font-black text-white shadow-[0_16px_45px_rgba(7,29,53,.32)] transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue-500 sm:bottom-6 sm:right-6"
+          aria-label="Ask GMEA"
+          className="fixed bottom-4 right-4 z-70 flex min-h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-[#071d35] p-3 font-black sm:px-5 text-white shadow-[0_16px_45px_rgba(7,29,53,.32)] transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue-500 sm:bottom-6 sm:right-6"
           aria-expanded="false"
           aria-controls={panelId}
           onClick={openChat}
         >
           <ChatCircleDots aria-hidden="true" size={25} weight="fill" />
-          <span>Ask GMEA</span>
+          <span className="hidden sm:inline">Ask GMEA</span>
         </button>
       )}
 

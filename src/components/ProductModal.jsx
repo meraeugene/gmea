@@ -43,8 +43,8 @@ export function ProductModal({ product, company, onClose }) {
         {/* close button sits on the frame, so it stays visible while the content scrolls */}
         <button className="absolute right-4 top-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-slate-200 bg-white/95 text-xl text-[var(--brand-dark)] shadow-md hover:border-[var(--brand-accent)]" type="button" onClick={onClose} aria-label="Close product details" autoFocus><X aria-hidden="true" weight="bold" /></button>
 
-        <div className="grid min-h-0 grid-cols-1 overflow-y-auto overscroll-contain md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)]">
-        <div className={`${solar ? "aspect-[1122/1402] bg-white md:sticky md:top-0 md:max-h-[calc(100dvh-48px)] md:self-start" : "h-[clamp(190px,34dvh,280px)] bg-slate-100 md:h-auto md:min-h-[520px]"} relative overflow-hidden`}>
+        <div className="min-h-0 overflow-y-auto overscroll-contain md:grid md:grid-cols-[minmax(280px,.95fr)_minmax(0,1.05fr)]">
+        <div className={`${solar ? "aspect-[1122/1402] w-full shrink-0 bg-white md:sticky md:top-0 md:max-h-[calc(100dvh-48px)] md:self-start" : "h-[clamp(190px,34dvh,280px)] bg-slate-100 md:h-auto md:min-h-[520px]"} relative overflow-hidden`}>
           <Image className={solar ? "object-contain object-top" : "object-cover"} src={product.image} alt="" fill sizes="(max-width: 767px) 100vw, 480px" />
         </div>
 

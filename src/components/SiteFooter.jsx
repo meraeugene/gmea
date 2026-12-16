@@ -12,7 +12,7 @@ const serviceLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 px-[var(--gutter)] py-12 text-slate-300">
+    <footer className="border-t border-slate-800 bg-slate-950 px-[var(--gutter)] pt-12 pb-24 text-slate-300 sm:pb-12">
       <div className="mx-auto grid max-w-330 gap-10 md:grid-cols-[1.2fr_.8fr_1fr]">
         <div>
           <p className="text-xs font-black uppercase tracking-[.2em] text-blue-400">GMEA Marketing Corporation</p>
