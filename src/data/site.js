@@ -174,8 +174,22 @@ export const seo = {
   },
 };
 
+// Link-preview image per page: each company's own logo (1200x630 for Facebook/Messenger).
+const shareImages = {
+  electronics: { url: "/assets/og/og-electronics.jpg", width: 1200, height: 630, alt: "GMEA Electronics" },
+  solar: { url: "/assets/og/og-solar.jpg", width: 1200, height: 630, alt: "GMEA Sunpower Solutions" },
+  rental: { url: "/assets/og/og-rental.jpg", width: 1200, height: 630, alt: "GMEA Rental" },
+};
+const shareImageByPage = {
+  electronics: "electronics", cctv: "electronics", fdas: "electronics", fiberNetwork: "electronics",
+  solar: "solar",
+  rental: "rental", backhoe: "rental", dumpTruck: "rental",
+};
+const defaultShareImage = { url: "/assets/gmea-logo.jpg", width: 1536, height: 1024, alt: "GMEA Marketing Corporation" };
+
 export function routeMetadata(key, path) {
   const page = seo[key];
+  const shareImage = shareImages[shareImageByPage[key]] ?? defaultShareImage;
   return {
     title: page.title,
     description: page.description,
@@ -188,13 +202,13 @@ export function routeMetadata(key, path) {
       url: path,
       title: page.title,
       description: page.description,
-      images: [{ url: "/assets/gmea-logo.jpg", width: 1536, height: 1024, alt: "GMEA Marketing Corporation" }],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: ["/assets/gmea-logo.jpg"],
+      images: [shareImage.url],
     },
   };
 }
