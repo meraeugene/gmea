@@ -119,7 +119,7 @@ export const companies = {
     heading: "Solar Panel Installation in Cagayan de Oro",
     description: "Explore GMEA Sunpower hybrid solar packages for homes and businesses. Installation and commissioning are included in the listed configurations, subject to site assessment and confirmed project requirements.",
     catalogCta: true,
-    filters: ["All products", "Home solar", "Business", "Hybrid systems"],
+    filters: ["All packages", "Home solar", "Business", "Large-scale (20kW+)"],
     products: [
       {
         name: "3kW Hybrid Solar System", kw: "3", category: "Home solar", price: "Request a quote", image: "/solar-package/3kw.webp",
@@ -132,7 +132,7 @@ export const companies = {
         details: ["PV Panels: 10 pcs, 600–720W Bifacial", "Inverter: 6kW Hybrid Inverter", "Battery: 51.2V 314Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
       },
       {
-        name: "8kW Hybrid Solar System", kw: "8", category: "Hybrid systems", price: "Request a quote", image: "/solar-package/8kw.webp",
+        name: "8kW Hybrid Solar System", kw: "8", category: "Home solar", price: "Request a quote", image: "/solar-package/8kw.webp",
         specs: [{ value: "12", label: "Panels" }, { value: "51.2V 314Ah", label: "Battery" }],
         details: ["PV Panels: 12 pcs, 600–720W Bifacial", "Battery: 51.2V 314Ah", "Hybrid inverter unit", "Aluminum mounting materials", "DC & AC wiring and cabling", "Complete installation and commissioning"],
       },
@@ -152,7 +152,7 @@ export const companies = {
         details: ["PV Panels: 27 pcs, 600–720W Bifacial", "Battery: 4 batteries", "Installation and commissioning"],
       },
       {
-        name: "20kW and Up Solar System", kw: "20+", category: "Business", price: "Request a quote", image: "/solar-package/20kw.webp",
+        name: "20kW and Up Solar System", kw: "20+", category: "Large-scale (20kW+)", price: "Request a quote", image: "/solar-package/20kw.webp",
         specs: [{ value: "Custom", label: "Design" }, { value: "High capacity", label: "Battery" }],
         details: ["For residential, commercial, and industrial setups", "Custom system design and installation", "High-capacity battery solutions", "Subject to onsite survey and professional EE inspection"],
       },
