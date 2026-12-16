@@ -1,6 +1,7 @@
 import { CertificatesSection } from "../../src/components/CertificatesSection.jsx";
 import { JsonLd } from "../../src/components/JsonLd.jsx";
 import { ServiceDetails } from "../../src/components/ServiceDetails.jsx";
+import { SolarBrands } from "../../src/components/SolarBrands.jsx";
 import { SolarProjects } from "../../src/components/SolarProjects.jsx";
 import { CompanyPage } from "../../src/views/CompanyPage.jsx";
 import { certificates, companies } from "../../src/data/companies.js";
@@ -16,6 +17,7 @@ export default function SolarPage() {
     <>
       <JsonLd data={servicePageJsonLd(service)} />
       <CompanyPage company={companies.solar}>
+        <SolarBrands />
         <SolarProjects />
         <CertificatesSection certificates={certificates} />
         <ServiceDetails service={service} standalone />

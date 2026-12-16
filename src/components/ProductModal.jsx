@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { EnvelopeSimple, Phone, X } from "@phosphor-icons/react";
 import Image from "next/image";
 import { contactForTheme } from "../data/site.js";
+import { SolarBrandLists } from "./SolarBrands.jsx";
 
 export function ProductModal({ product, company, onClose }) {
   const onCloseRef = useRef(onClose);
@@ -53,6 +54,7 @@ export function ProductModal({ product, company, onClose }) {
               {product.details.map((detail) => <li className="my-2 leading-relaxed" key={detail}>{detail}</li>)}
             </ul>
           )}
+          {solar && <div className="mb-6"><SolarBrandLists compact /></div>}
           <p className="mb-6 text-sm leading-relaxed text-slate-500">Talk directly with our team for availability, recommendations, and project requirements.</p>
 
           <div className="grid grid-cols-1 border-t border-slate-200 sm:grid-cols-2" aria-label="GMEA contact information">

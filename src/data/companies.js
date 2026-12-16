@@ -121,11 +121,36 @@ export const companies = {
     catalogCta: true,
     filters: ["All products", "Home solar", "Business", "Hybrid systems"],
     products: [
-      { name: "3kW Hybrid Solar System", category: "Home solar", price: "₱189,000", image: "/solar-package/package-option-1.jpg", details: ["6 solar panels", "25.6V 100Ah battery in a single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"] },
-      { name: "6kW Hybrid Solar System", category: "Home solar", price: "₱378,000", image: "/solar-package/package-option-2.jpg", details: ["8–9 solar panels optimized for 6kW", "51.2V 200Ah battery in a single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"] },
-      { name: "8kW Hybrid Solar System", category: "Hybrid systems", price: "₱504,000", image: "/solar-package/package8.png", details: ["12 solar panels", "51.2V 314Ah battery", "Hybrid inverter, wiring, installation, and commissioning included"] },
-      { name: "10kW Hybrid Solar System", category: "Business", price: "₱630,000", image: "/solar-package/package4.png", details: ["15 solar panels", "Two 51.2V 314Ah batteries", "Installation and commissioning included"] },
-      { name: "12kW Hybrid Solar System", category: "Business", price: "₱756,000", image: "/solar-package/package5.png", details: ["18 solar panels", "Two 51.2V 314Ah batteries", "Installation and commissioning included"] },
+      {
+        name: "3kW Hybrid Solar System", kw: "3", category: "Home solar", price: "Request a quote", image: "/solar-package/cards/3kw.webp",
+        specs: [{ value: "6", label: "Panels" }, { value: "25.6V 100Ah", label: "Battery" }],
+        details: ["PV Panels: 6 pcs, 600–720W Bifacial", "Battery: 25.6V 100Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
+      },
+      {
+        name: "6kW Hybrid Solar System", kw: "6", category: "Home solar", price: "Request a quote", image: "/solar-package/cards/6kw.webp",
+        specs: [{ value: "8–9", label: "Panels" }, { value: "51.2V 200Ah", label: "Battery" }],
+        details: ["PV Panels: 8–9 pcs, 600–720W Bifacial (optimized for 6kW)", "Battery: 51.2V 200Ah, single cabinet", "Professional installation", "Full system testing", "Premium mounting hardware and wiring"],
+      },
+      {
+        name: "8kW Hybrid Solar System", kw: "8", category: "Hybrid systems", price: "Request a quote", image: "/solar-package/cards/8kw.webp",
+        specs: [{ value: "12", label: "Panels" }, { value: "51.2V 314Ah", label: "Battery" }],
+        details: ["PV Panels: 12 pcs, 600–720W Bifacial", "Battery: 51.2V 314Ah", "Hybrid inverter unit", "Aluminum mounting materials", "DC & AC wiring and cabling", "Complete installation and commissioning"],
+      },
+      {
+        name: "10kW Hybrid Solar System", kw: "10", category: "Business", price: "Request a quote", image: "/solar-package/cards/12kw.webp",
+        specs: [{ value: "15", label: "Panels" }, { value: "2 × 51.2V 314Ah", label: "Battery" }],
+        details: ["PV Panels: 15 pcs, 600–720W Bifacial (optimized for 10kW)", "Battery: 2 × 51.2V 314Ah cabinets", "Professional installation and commissioning", "Mounting materials, wiring, and hardware", "Standard product warranty"],
+      },
+      {
+        name: "12kW Hybrid Solar System", kw: "12", category: "Business", price: "Request a quote", image: "/solar-package/cards/12kw.webp",
+        specs: [{ value: "18", label: "Panels" }, { value: "2 × 51.2V 314Ah", label: "Battery" }],
+        details: ["PV Panels: 18 pcs, 600–720W Bifacial", "Battery: 2 × 51.2V 314Ah LiFePO4 cabinets", "Full system installation and commissioning", "Complete system and product warranty", "Mounting materials and wiring"],
+      },
+      {
+        name: "16kW Hybrid Solar System", kw: "16", category: "Business", price: "Request a quote", image: "/solar-package/cards/12kw.webp",
+        specs: [{ value: "27", label: "Panels" }, { value: "4 pcs", label: "Batteries" }],
+        details: ["PV Panels: 27 pcs, 600–720W Bifacial", "Battery: 4 batteries", "Installation and commissioning"],
+      },
     ],
   },
   rental: {
@@ -167,3 +192,20 @@ export const companies = {
 };
 
 export const companyList = Object.values(companies);
+
+// Brand logos: drop files into public/brands/ and set `logo` (e.g. "/brands/solis.png").
+// Until a logo is set, the brand name is shown as text.
+export const solarBrands = {
+  inverters: [
+    { name: "Solis", logo: null },
+    { name: "Deye", logo: null },
+    { name: "Sungrow", logo: null },
+    { name: "Hopetrek", logo: null },
+    { name: "Huawei", logo: null },
+  ],
+  batteries: [
+    { name: "Pylontech", logo: null },
+    { name: "SRNE", logo: null },
+    { name: "Calidad", logo: null },
+  ],
+};
