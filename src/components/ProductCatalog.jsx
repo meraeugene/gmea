@@ -56,10 +56,9 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
                 }
               }}
             >
-              {solar ? <SolarPackageCard product={product} index={index} company={company} onSelect={onSelect} /> : (<>
-              <div className="relative h-[220px] overflow-hidden bg-slate-100 sm:h-[245px]">
+              <div className={`${solar ? "h-[340px] bg-white sm:h-[390px] xl:h-[430px]" : "h-[220px] bg-slate-100 sm:h-[245px]"} relative overflow-hidden`}>
                 <Image
-                  className="object-cover"
+                  className={solar ? "object-contain" : "object-cover"}
                   src={product.image}
                   alt={`${product.name} from ${company.label}`}
                   fill
@@ -77,51 +76,9 @@ export function ProductCatalog({ company, filter, products, onFilter, onSelect }
                   </button>
                 </div>
               </div>
-              </>)}
             </article>
           ))}
       </div>
     </section>
-  );
-}
-
-function SolarPackageCard({ product, index, company, onSelect }) {
-  return (
-    <>
-      <div className="relative h-[300px] overflow-hidden bg-white sm:h-[330px]">
-        <Image
-          className="object-contain object-bottom"
-          src={product.image}
-          alt={`${product.name} from ${company.label}`}
-          fill
-          sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1279px) 44vw, 380px"
-          loading={index === 0 ? "eager" : "lazy"}
-          fetchPriority={index === 0 ? "high" : "auto"}
-        />
-        <span className="absolute top-4 left-4 rounded-md bg-[var(--brand-dark)] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-white">Package {index + 1}</span>
-      </div>
-      <div className="p-5.5">
-        <p className="flex items-baseline gap-1.5 text-[var(--brand-dark)]">
-          <span className="text-5xl font-black leading-none tracking-[-.05em]">{product.kw}</span>
-          <span className="text-2xl font-black tracking-[-.03em]">kW</span>
-        </p>
-        <h2 className="mt-1 text-sm font-extrabold uppercase tracking-[.08em] text-[var(--brand-dark)]">Hybrid Solar System</h2>
-        <dl className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-lg border border-slate-200 text-center">
-          {[...product.specs, { value: "Included", label: "Installation" }].map((spec) => (
-            <div className="px-2 py-3" key={spec.label}>
-              <dt className="sr-only">{spec.label}</dt>
-              <dd className="text-sm font-black leading-tight text-[var(--brand-dark)]">{spec.value}</dd>
-              <dd className="mt-1 text-[10px] font-bold uppercase tracking-[.08em] text-slate-500">{spec.label}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-          <strong className="text-sm text-[var(--brand-accent-dark)]">{product.price}</strong>
-          <button className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs font-black text-[var(--brand-dark)]" type="button" onClick={(event) => { event.stopPropagation(); onSelect(product); }}>
-            View details <ArrowRight />
-          </button>
-        </div>
-      </div>
-    </>
   );
 }
